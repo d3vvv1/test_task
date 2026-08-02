@@ -1,4 +1,4 @@
-import 'dart:nativewrappers/_internal/vm/lib/developer.dart';
+import 'dart:developer';
 
 import 'package:riverpod/legacy.dart';
 import 'package:test_task/app/data/purchase.dart';
@@ -15,11 +15,13 @@ class PurchaseRepository extends StateNotifier<List<Purchase>> {
   /// Покупка товара
   /// возвращает true - если все хорошо
   /// возвращает false - если произошла ошибка
-  bool buyProduct(String productId, int quantity) {
+  bool buyProduct(String productId, {int quantity = 1}) {
     try {
       final product = _productRepository.getAvailableProducts().firstWhere(
         (elem) => elem.id == productId,
       );
+
+      _productRepository.updateProductQuantity(productId, -quantity);
 
       final newPurchase = Purchase(
         id: _uuid.v4(),

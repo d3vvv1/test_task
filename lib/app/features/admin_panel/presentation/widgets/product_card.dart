@@ -76,7 +76,7 @@ class ProductCard extends StatelessWidget {
               onChanged: (_) => onToggleAvailability(),
             ),
             IconButton(
-              icon: const Icon(Icons.delete_outline, color: Colors.grey),
+              icon: const Icon(Icons.delete_outline, color: Colors.black),
               onPressed: onDelete,
             ),
           ],
