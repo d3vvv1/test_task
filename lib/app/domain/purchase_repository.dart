@@ -17,11 +17,10 @@ class PurchaseRepository extends StateNotifier<List<Purchase>> {
   /// возвращает false - если произошла ошибка
   bool buyProduct(String productId, {int quantity = 1}) {
     try {
-      final product = _productRepository.getAvailableProducts().firstWhere(
-        (elem) => elem.id == productId,
+      final product = _productRepository.updateQuantityAfterBuy(
+        productId,
+        quantity,
       );
-
-      _productRepository.updateProductQuantity(productId, -quantity);
 
       final newPurchase = Purchase(
         id: _uuid.v4(),

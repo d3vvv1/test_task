@@ -9,9 +9,8 @@ class ShopScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final productRepository = ref.watch(productRepositoryProvider.notifier);
     final purchaseRepository = ref.watch(purchaeRepositoryProvider.notifier);
-    final availableProducts = productRepository.getAvailableProducts();
+    final availableProducts = ref.watch(availableProductsProvider);
 
     return Scaffold(
       backgroundColor: Colors.white,
