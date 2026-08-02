@@ -9,7 +9,9 @@ class ProductRepository extends StateNotifier<List<Product>> {
 
   /// Получить список доступных товаров
   List<Product> getAvailableProducts() {
-    return state.where((prod) => prod.isAvailable).toList();
+    return state
+        .where((prod) => prod.isAvailable && prod.quantity > 0)
+        .toList();
   }
 
   /// Добавить товар
