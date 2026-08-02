@@ -13,18 +13,20 @@ class PurchaseHistoryScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: Colors.white,
-      body: ListView.builder(
-        itemCount: purchaseList.length,
-        itemBuilder: (context, item) {
-          var purchase = purchaseList[item];
-          return PurchaseHistoryCard(
-            productName: purchase.productName,
-            quantity: purchase.quantity,
-            price: purchase.totalPrice,
-            purchaseDate: purchase.purchasedAt,
-          );
-        },
-      ),
+      body: purchaseList.isEmpty
+          ? Center(child: Text('Список покупок пуст'))
+          : ListView.builder(
+              itemCount: purchaseList.length,
+              itemBuilder: (context, item) {
+                var purchase = purchaseList[item];
+                return PurchaseHistoryCard(
+                  productName: purchase.productName,
+                  quantity: purchase.quantity,
+                  price: purchase.totalPrice,
+                  purchaseDate: purchase.purchasedAt,
+                );
+              },
+            ),
     );
   }
 }

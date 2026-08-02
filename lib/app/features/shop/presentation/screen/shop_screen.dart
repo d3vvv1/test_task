@@ -15,36 +15,38 @@ class ShopScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: Colors.white,
-      body: ListView.builder(
-        itemCount: availableProducts.length,
-        itemBuilder: (context, index) {
-          final prod = availableProducts[index];
+      body: availableProducts.isEmpty
+          ? Center(child: Text('Список товаров пуст'))
+          : ListView.builder(
+              itemCount: availableProducts.length,
+              itemBuilder: (context, index) {
+                final prod = availableProducts[index];
 
-          return ProductShopCard(
-            name: prod.name,
-            price: prod.price,
-            imagePath: prod.imagePath,
-            onBuy: () {
-              var result = purchaseRepository.buyProduct(prod.id);
-              if (result) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text("${prod.name} успешно приобретён"),
-                    backgroundColor: Colors.green,
-                  ),
+                return ProductShopCard(
+                  name: prod.name,
+                  price: prod.price,
+                  imagePath: prod.imagePath,
+                  onBuy: () {
+                    var result = purchaseRepository.buyProduct(prod.id);
+                    if (result) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text("${prod.name} успешно приобретён"),
+                          backgroundColor: Colors.green,
+                        ),
+                      );
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text("Произошла ошибка!"),
+                          backgroundColor: Colors.red,
+                        ),
+                      );
+                    }
+                  },
                 );
-              } else {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text("Произошла ошибка!"),
-                    backgroundColor: Colors.red,
-                  ),
-                );
-              }
-            },
-          );
-        },
-      ),
+              },
+            ),
     );
   }
 }
