@@ -22,6 +22,7 @@ class _RouteScreenState extends State<RouteScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
         onTap: (value) {
@@ -41,9 +42,11 @@ class _RouteScreenState extends State<RouteScreen> {
           ),
         ],
       ),
-      body: IndexedStack(
-        index: _currentIndex,
-        children: [AdminScreen(), ShopScreen(), PurchaseHistoryScreen()],
+      body: SafeArea(
+        child: IndexedStack(
+          index: _currentIndex,
+          children: [AdminScreen(), ShopScreen(), PurchaseHistoryScreen()],
+        ),
       ),
     );
   }

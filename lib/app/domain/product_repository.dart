@@ -27,26 +27,28 @@ class ProductRepository extends StateNotifier<List<Product>> {
       imagePath: imagePath,
       isAvailable: true,
     );
-    state.add(newProduct);
+    state = [...state, newProduct];
   }
 
   /// Изменить количество товара
   void updateProductQuantity(String productId, int delta) {
     var id = state.indexWhere((prod) => prod.id == productId);
-    state[id] = state[id].copyWith(
+    var updated = state[id].copyWith(
       quantity: (state[id].quantity + delta).clamp(0, double.maxFinite.toInt()),
     );
+    state = [for (var elem in state) elem.id == productId ? updated : elem];
   }
 
   /// Изменить доступность товара
   void toggleAvailability(String productId) {
     var id = state.indexWhere((prod) => prod.id == productId);
-    state[id] = state[id].copyWith(isAvailable: !state[id].isAvailable);
+    var updated = state[id].copyWith(isAvailable: !state[id].isAvailable);
+    state = [for (var elem in state) elem.id == productId ? updated : elem];
   }
 
   /// Удалить товар
   void deleteProduct(String productId) {
-    state.removeWhere((prod) => prod.id == productId);
+    state = state.where((prod) => prod.id != productId).toList();
   }
 }
 

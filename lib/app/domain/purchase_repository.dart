@@ -30,7 +30,7 @@ class PurchaseRepository extends StateNotifier<List<Purchase>> {
         price: product.price,
       );
 
-      state.add(newPurchase);
+      state = [...state, newPurchase];
       return true;
     } catch (e) {
       log(e.toString());
